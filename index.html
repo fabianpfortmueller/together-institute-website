@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Together Institute</title>
+<meta name="description" content="We work with purpose-driven communities, networks and their leaders to help them thrive.">
+<meta property="og:title" content="Together Institute">
+<meta property="og:description" content="We work with purpose-driven communities, networks and their leaders to help them thrive.">
+<meta property="og:image" content="https://www.together-institute.org/images/banner-1.jpg">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Work+Sans:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Sizes measured from the previous Squarespace site at a 1272px-wide window and scaled with the window width */
+  :root {
+    --sage: #77A177;
+    --deep: #1717B5;
+    --bright: #336EFF;
+    --white: #ffffff;
+    --text-lg: clamp(19px, 2.02vw, 32px);
+    --text-sm: clamp(15px, 1.3vw, 20px);
+    --h2: clamp(30px, 3.22vw, 50px);
+    --col: min(53vw, 860px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: Montserrat, Helvetica, Arial, sans-serif; font-weight: 500; color: var(--deep); -webkit-font-smoothing: antialiased; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: var(--col); margin: 0 auto; }
+  section { scroll-margin-top: 70px; }
+  p { margin: 0 0 15px; }
+
+  /* Header */
+  header { position: absolute; top: 0; left: 0; right: 0; z-index: 10; }
+  .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 13px 4.2vw; }
+  .header-inner .logo img { width: 129px; height: auto; }
+  nav a { text-decoration: none; font-size: var(--text-sm); font-weight: 500; margin-left: 2.2vw; color: var(--deep); }
+  nav a:hover { opacity: .7; }
+  .menu-toggle { display: none; background: none; border: 0; color: var(--deep); font-size: 28px; cursor: pointer; }
+
+  /* Sections */
+  .sage { background: var(--sage); color: var(--deep); }
+  .white { background: var(--white); color: var(--bright); }
+  .pad { padding: 6.6vw 0; }
+  h2 { font-weight: 300; font-size: var(--h2); line-height: 1.12; margin: 0 0 0.65em; }
+  h2 strong { font-weight: 700; }
+  .sage h2 { color: var(--deep); }
+  .white h2 { color: var(--bright); }
+  .lead p, p.lead { font-size: var(--text-lg); line-height: 1.4; }
+
+  .hero { min-height: 42vw; display: flex; align-items: center; }
+  .hero .wrap { width: min(57vw, 920px); margin: 0 0 0 15.7vw; padding-top: 0.7vw; }
+  .hero p { font-size: var(--text-lg); line-height: 1.4; }
+  .banner { background: var(--deep); }
+  .banner img { width: 100%; height: 100%; object-fit: cover; }
+  .banner.b1 { height: 32vw; }
+  .banner.b2 { height: 42.6vw; }
+
+  /* Who */
+  .partners-label { font-size: var(--text-sm); font-weight: 500; margin: 4vw 0 1.2vw; }
+  .partner { display: grid; grid-template-columns: 36.3% 56.4%; border-top: 1px solid var(--deep); padding: 2.6vw 0; }
+  .partner:last-child { border-bottom: 1px solid var(--deep); }
+  .partner img { width: 70%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; margin-left: 5px; }
+  .partner h3 { margin: 0 0 15px; font-size: var(--text-lg); line-height: 1.4; font-weight: 700; text-transform: uppercase; }
+  .partner p { font-size: var(--text-sm); line-height: 1.4; }
+  .partner a { color: var(--bright); }
+
+  /* What - accordion */
+  .accordion { margin-top: 2.5vw; border-top: 1px solid var(--bright); }
+  .accordion details { border-bottom: 1px solid var(--bright); }
+  .accordion summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; padding: 1.9vw 0; font-size: var(--text-lg); font-weight: 400; color: var(--bright); }
+  .accordion summary::-webkit-details-marker { display: none; }
+  .accordion summary::after { content: "+"; font-weight: 300; font-size: var(--text-lg); transition: transform .2s; }
+  .accordion details[open] summary::after { transform: rotate(45deg); }
+  .accordion .body { padding: 0 0 1.9vw; }
+  .accordion .body p { font-size: var(--text-sm); line-height: 1.4; color: var(--deep); }
+  .accordion .body p:first-child { font-weight: 700; }
+
+  /* How */
+  .subhead { font-size: var(--text-lg); font-weight: 500; margin: 0 0 2.4vw; }
+  .principle { display: grid; grid-template-columns: 21.8% 78.2%; border-top: 1px solid var(--deep); padding: 2.4vw 0; }
+  .principle:last-child { border-bottom: 1px solid var(--deep); }
+  .principle h3 { margin: 0; font-size: var(--text-lg); line-height: 1.4; font-weight: 500; }
+  .principle p { margin: 0; font-size: var(--text-sm); line-height: 1.4; }
+  .principle a { color: var(--bright); }
+
+  /* Logos */
+  .logos-intro { padding-top: 6.6vw; }
+  .logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5vw 4vw; align-items: center; justify-items: center; width: var(--col); margin: 3vw auto 0; padding-bottom: 6.6vw; }
+  .logos img { max-height: 7.5vw; width: auto; max-width: 10.7vw; object-fit: contain; }
+
+  /* Testimonials */
+  .testimonials { position: relative; padding: 2.7vw 0 6vw; overflow: hidden; }
+  .track-viewport { margin: 0 4.2vw; overflow: hidden; }
+  .track { display: flex; gap: calc((100% - 3 * 27.4vw) / 2); transition: transform .45s ease; }
+  .card { flex: 0 0 27.4vw; background: var(--bright); color: var(--white); padding: 2.75vw; min-height: 36vw; }
+  .card blockquote { margin: 0 0 1.4vw; font-size: clamp(15px, 1.42vw, 22px); font-weight: 300; line-height: 1.12; }
+  .card cite { font-style: normal; font-size: clamp(12px, 1.06vw, 16px); font-weight: 500; line-height: 1.4; display: block; color: var(--deep); }
+  .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--bright); color: var(--white); font-size: 22px; cursor: pointer; z-index: 2; }
+  .carousel-btn.prev { left: 8px; }
+  .carousel-btn.next { right: 8px; }
+  .carousel-btn[disabled] { opacity: 0; pointer-events: none; }
+
+  /* Connect */
+  .connect .wrap { width: min(64.7vw, 1050px); margin: 0 0 0 19.6vw; }
+  .connect-grid { display: grid; grid-template-columns: 40.3% 52.3%; gap: 7.4%; }
+  .connect-grid p { font-size: var(--text-sm); line-height: 1.4; }
+  .connect-grid a { color: var(--bright); }
+  .connect h2 { font-weight: 700; }
+  .signup-title { font-weight: 700; }
+  form input[type=email] { width: 100%; padding: 1.5vw 1.7vw; border: 0; font-family: Montserrat, sans-serif; font-size: var(--text-sm); margin: 10px 0 18px; color: var(--deep); }
+  form button { font-family: "Work Sans", sans-serif; font-weight: 500; font-size: 15px; letter-spacing: .3px; text-transform: uppercase; background: transparent; color: var(--deep); border: 2px solid var(--deep); padding: 16px 30px; cursor: pointer; }
+  form button:hover { background: var(--deep); color: var(--sage); }
+  .form-msg { font-weight: 700; margin-top: 12px; min-height: 1em; }
+  .hp { position: absolute; left: -9999px; }
+  footer { height: 53px; }
+
+  /* Phones and small tablets */
+  @media (max-width: 767px) {
+    :root { --col: calc(100vw - 48px); }
+    .header-inner { padding: 14px 20px; }
+    .header-inner .logo img { width: 110px; }
+    .menu-toggle { display: block; }
+    nav { display: none; position: absolute; top: 70px; left: 0; right: 0; background: var(--sage); padding: 10px 20px 20px; }
+    nav.open { display: block; }
+    nav a { display: block; margin: 12px 0; font-size: 20px; }
+    .pad { padding: 60px 0; }
+    .hero { min-height: 460px; }
+    .hero .wrap { width: var(--col); margin: 0 auto; padding-top: 60px; }
+    .banner.b1, .banner.b2 { height: 220px; }
+    .partners-label { margin: 36px 0 12px; }
+    .partner { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
+    .partner img { width: 130px; margin-left: 0; }
+    .accordion summary { padding: 18px 0; }
+    .principle { grid-template-columns: 1fr; gap: 8px; padding: 20px 0; }
+    .logos-intro { padding-top: 60px; }
+    .logos { grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .logos img { max-height: 70px; max-width: 130px; }
+    .track-viewport { margin: 0 56px; }
+    .track { gap: 0; }
+    .card { flex: 0 0 100%; padding: 28px; min-height: 0; }
+    .card blockquote { margin-bottom: 16px; }
+    .connect .wrap { width: var(--col); margin: 0 auto; }
+    .connect-grid { grid-template-columns: 1fr; gap: 10px; }
+    form input[type=email] { padding: 18px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a class="logo" href="/"><img src="images/logo.png" alt="Together Institute"></a>
+    <button class="menu-toggle" aria-label="Menu" onclick="document.querySelector('nav').classList.toggle('open')">&#9776;</button>
+    <nav onclick="this.classList.remove('open')">
+      <a href="#why">WHY</a>
+      <a href="#who">WHO</a>
+      <a href="#what">WHAT</a>
+      <a href="#how">HOW</a>
+      <a href="#connect">CONNECT</a>
+      <a href="https://medium.com/together-institute">BLOG</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="sage hero">
+    <div class="wrap">
+      <p><strong>Welcome to Together Institute</strong>.</p>
+      <p>We work with purpose-driven communities, networks and their leaders to help them thrive.</p>
+    </div>
+  </section>
+
+  <div class="banner b1"><img src="images/banner-1.jpg" alt=""></div>
+
+  <section id="why" class="white pad">
+    <div class="wrap lead">
+      <h2><strong>Why</strong> we exist</h2>
+      <p>We believe in the transformative power of purpose-driven communities and networks to address the systemic challenges of our time. Yet many networks fail. Community leaders burn out. And collaborative relationships are often short-lived and superficial.</p>
+      <p>Together Institute exists to (re)discover what it takes to create truly healthy communities and help weave relationships where everyone can thrive, together.</p>
+    </div>
+  </section>
+
+  <section id="who" class="sage pad">
+    <div class="wrap">
+      <div class="lead">
+        <h2><strong>Who</strong> we are</h2>
+        <p>Together Institute is stewarded by a small group of longtime collaborators and friends. We have founded, co-led and facilitated multiple purpose-driven communities and have experienced the transformative power, along with the challenges, of networks.</p>
+        <p>We are fortunate to be collaborating on our projects with a wide global network of experienced facilitators, network leaders and community weavers.</p>
+      </div>
+      <p class="partners-label">Partners</p>
+      <div class="partner">
+        <img src="images/fabian.png" alt="Fabian Pfortmüller">
+        <div>
+          <h3>Fabian Pfortmüller</h3>
+          <p>Fabian has co-founded several purpose-driven communities. He is co-author of the Community Canvas and the Community Weaving Framework, both open-source community building frameworks, and a co-creator of the Wasan Network. Previously, Fabian was an Innovator in Residence with the Kauffman Foundation, co-founder of Sandbox, a global community of young change makers, and co-founder of the mindfulness brand Holstee.</p>
+          <p>Connect: fabian@together-institute.org | <a href="https://www.linkedin.com/in/fabianpfortmuller/" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+      </div>
+      <div class="partner">
+        <img src="images/christine.png" alt="Christine Lai">
+        <div>
+          <h3>Christine Lai</h3>
+          <p>Christine is a cross-sector collaboration catalyst connecting capital, ideas, opportunities, and people for positive social change. She works with foundations and organizations — including the Kauffman Foundation, One Project, Schmidt Futures, and TED – on their community, ecosystem, and network strategies. Christine also serves on the board of R3 Score and mentors multiple fellowships, nonprofits, and startups.</p>
+          <p>Connect: christine@together-institute.org | <a href="https://www.linkedin.com/in/christinelai21/" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+      </div>
+      <div class="partner">
+        <img src="images/michel.png" alt="Michel Bachmann">
+        <div>
+          <h3>Michel Bachmann</h3>
+          <p>Michel facilitates the co-creation of planetary communities. He works with a variety of global networks such as the League of Intrapreneurs, Bioregional Weaving Labs and WWF to help grow community and cultivate a culture of genuine co-creation. Previously, Michel co-founded Impact Hub Zürich and led the transition of the global Impact Hub network towards a distributed organization with 100+ spaces across the world. He is a co-author of the Community Weaving Framework and a passionate contact dancer.</p>
+          <p>Connect: michel@together-institute.org | <a href="https://www.linkedin.com/in/michelbachmann/" target="_blank" rel="noopener">LinkedIn</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="what" class="white pad">
+    <div class="wrap">
+      <div class="lead">
+        <h2><strong>What</strong> we do</h2>
+        <p>We help purpose-driven communities and networks succeed by supporting the people who lead them.</p>
+      </div>
+      <div class="accordion">
+        <details>
+          <summary>Leadership Support</summary>
+          <div class="body">
+            <p>We accompany network leaders in weaving thriving communities.</p>
+            <p>From behind the scenes we strengthen the people running networks and support them on an ongoing basis. We check-in regularly, we work through challenges together, we make sure the leaders are cared for and feel well equipped. For example, we have been supporting the leadership team of the PEX community in decentralizing core functions and activating members to co-create a thriving community together. We helped them invite organizational partners to co-steward the community, resource a shared operational backbone and define clear pathways for the community to bring in their gifts.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Community Strategy</summary>
+          <div class="body">
+            <p>We help networks gain clarity.</p>
+            <p>Using our frameworks we work with network leaders to assess where they are at, identify opportunity areas and develop strategic plans. For example, we have been supporting WWF’s EFN network in co-creating a 5 year strategic plan for activating their alumni community with 3000+ members across Asia, Africa and the Americas. As part of this we hosted three virtual co-creation workshops with key alumni to crystallize the added value, rhythm and roles for the network and set up a global hosting team with regional coordinators and national ambassadors to kick-start activities worldwide.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Gathering Facilitation</summary>
+          <div class="body">
+            <p>We facilitate transformative community gatherings.</p>
+            <p>We are passionate about facilitating gatherings that have the power to transform and re-energize communities by nurturing authentic relationships and making space for courageous conversations. For example, BMW Foundation runs a global network of Responsible Leaders and we designed and facilitated a gathering of key members who run regional chapters, allowing them to form deep connections, learn from each other and align on strategy.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Practitioner Training</summary>
+          <div class="body">
+            <p>We train community practitioners to build capacity and confidence.</p>
+            <p>What does it mean to “weave community” and how can community leaders hone their craft? Using <u>our frameworks</u> we create interactive trainings and learning journeys for network leaders and community practitioners. For example, we hosted a virtual learning journey for people running communities of practice within the United Nations (UN DCO), providing them with tools and tangible practices to weave healthier and more engaged groups.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Thought Leadership</summary>
+          <div class="body">
+            <p>We share what we learn through talks, our blog and open-source frameworks.</p>
+            <p>Having done this work for decades, we see patterns and share key insights with other practitioners to strengthen the overall ecosystem. We do this through open-sourced publications and keynotes. For example, we co-developed several open-source <a target="_blank" rel="noopener" href="https://community-canvas.org/">community frameworks</a>: the Community Canvas (co-created by Fabian Pfortmüller with Nico Luchsinger and Sascha Mombartz) and the <a target="_blank" rel="noopener" href="https://www.community-weaving.org/">Community Weaving Framework</a> (co-created by Fabian Pfortmüller, Michel Bachmann, Erin Dixon and Sita Magnuson). We share ongoing reflections on <a target="_blank" rel="noopener" href="https://medium.com/together-institute">our blog</a>. We give talks and workshops at various organizations and gatherings, including Impact Hub, Hertie Foundation, Swiss Life, CLIIQ Ecuador, and universities like NYU, Stanford and others.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="banner b2"><img src="images/banner-2.jpg" alt=""></div>
+
+  <section id="how" class="sage pad">
+    <div class="wrap">
+      <h2><strong>How</strong> we work</h2>
+      <p class="subhead">Our Principles</p>
+      <div class="principle">
+        <h3>Care</h3>
+        <p>Relationships are at the very heart of our work and we know first-hand how connecting people for systemic change can be lonely and exhausting at times. We embody a care-centric approach with everyone we work with.</p>
+      </div>
+      <div class="principle">
+        <h3>Curiosity</h3>
+        <p>We are devoted to a relational way of working and being. And we know there is still so much to learn. That’s why we bring a curiosity-mindset to every engagement and regularly share what we learn through <a href="https://medium.com/together-institute" target="_blank" rel="noopener">our blog</a> and <a href="https://www.community-weaving.org/" target="_blank" rel="noopener">open-sourced frameworks</a>.</p>
+      </div>
+      <div class="principle">
+        <h3>Courage</h3>
+        <p>Transformation requires courage and the will to have honest conversations even when they’re uncomfortable. We love going to the edges of what’s emerging. And we are passionate about running courageous experiments to learn what’s possible together.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="white">
+    <div class="wrap logos-intro">
+      <p class="lead" style="color:var(--bright)">Here is a sample of the inspiring networks, communities and ecosystems we've been fortunate to work with - both individually and collectively - over the past 15+ years.</p>
+    </div>
+    <div class="logos">
+      <img src="images/logo-skoll.png" alt="Skoll Foundation">
+      <img src="images/logo-wwf.png" alt="WWF">
+      <img src="images/logo-un.png" alt="United Nations">
+      <img src="images/logo-olympic.png" alt="International Olympic Committee">
+      <img src="images/logo-philea.png" alt="Philea">
+      <img src="images/logo-schmidt.png" alt="Schmidt Futures">
+      <img src="images/logo-kauffman.png" alt="Ewing Marion Kauffman Foundation">
+      <img src="images/logo-impact-hub.png" alt="Impact Hub">
+      <img src="images/logo-ted.png" alt="TED">
+      <img src="images/logo-who.png" alt="World Health Organization">
+      <img src="images/logo-legal-hackers.png" alt="Legal Hackers">
+      <img src="images/logo-league.png" alt="The League of Intrapreneurs">
+    </div>
+  </section>
+
+  <section class="white testimonials" aria-label="Testimonials">
+    <button class="carousel-btn prev" aria-label="Previous">&larr;</button>
+    <div class="track-viewport"><div class="track">
+      <div class="card"><blockquote>The Together Institute team is thoughtful, strategic, and kind. They played a crucial role in helping us design and implement a community-driven systems change effort that had a real impact on our strategy. Their insights helped us embrace new leadership approaches for navigating today’s fast-moving, interconnected world.</blockquote><cite>Andy Stoll, Former Senior Program Officer, Ewing Marion Kauffman Foundation</cite></div>
+      <div class="card"><blockquote>Together Institute has been an indispensable guide on our journey of activating PEX, a collaborative ecosystem with over 400 philanthropy infrastructure practitioners across Europe. Fabian and Michel not only provide a deep understanding of community but role model a genuine culture of care that makes all the difference.</blockquote><cite>Dr. Hanna Stähle, Head of Foresight and Innovation, Philea (Philanthropy Europe Association)</cite></div>
+      <div class="card"><blockquote>I've just come back from the most amazing gathering with the DISCO network. Michel was masterful and hugely effective and also adored as our facilitator. Those qualities do not often come in combination. We cannot wait to continue the partnership with Together Institute and execute all that Michel has unlocked in our network!</blockquote><cite>Beadie Finzi, Co-Director Doc Society</cite></div>
+      <div class="card"><blockquote>Christine makes everyone feel they belong in the room, which is a rare gift. She encourages participants to meet one another with care and curiosity and cultivates a unique space of trust where relationships can deepen and grow. We are so excited to continue partnering with her on future fellows programming.</blockquote><cite>Lily James Olds, director TED Fellows program, TED</cite></div>
+      <div class="card"><blockquote>Over the past three years, I have had the privilege of experiencing the incredible work of Christine, Michel and Fabian from the Together Institute through the Skoll Fellowship. Their dedication to detail and ability to craft unique, community-tailored experiences is truly inspiring. They have a remarkable talent for ensuring that each initiative is a collective effort and their commitment to meaningful engagement make them exceptional at what they do.</blockquote><cite>Brian Walusimbi, Founder &amp; Executive Director, Bless a Child Foundation</cite></div>
+      <div class="card"><blockquote>Fabian has the gift of creating a space for deep and meaningful connection. He doesn’t just create it for you—he also encourages you to build it with others around you. As part of the Skoll Fellowship, I’ve experienced how he helps us be fully present, always encouraging us with a smile to be our true selves in these spaces. Through this, he has fostered a deep and lasting sense of connection within our group of fellows.</blockquote><cite>Sergio Pancorbo</cite></div>
+    </div></div>
+    <button class="carousel-btn next" aria-label="Next">&rarr;</button>
+  </section>
+
+  <section id="connect" class="sage pad connect">
+    <div class="wrap">
+      <h2>Connect</h2>
+      <div class="connect-grid">
+        <div>
+          <p>We’d love to hear from you. Say hi at <a href="mailto:hello@together-institute.org">hello@together-institute.org</a></p>
+          <p>And if you’re curious what we’re up to and thinking about, <a href="https://medium.com/together-institute" target="_blank" rel="noopener">check out our blog</a> or sign-up for email updates.</p>
+        </div>
+        <div>
+          <p class="signup-title">Sign up for email updates</p>
+          <form id="signup" novalidate>
+            <label class="hp">Leave empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+            <input type="email" name="email" placeholder="Email Address" aria-label="Email Address" required>
+            <button type="submit">Sign Up</button>
+            <p class="form-msg" role="status"></p>
+          </form>
+          <p>By subscribing, you agree that your e-mail information is going to be stored and will be used to communicate events and news. You can unsubscribe at any time. Your information will not be shared or sold.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="sage"></footer>
+
+<script>
+  // Address of the Google Apps Script that adds sign-ups to the Google Sheet.
+  const SIGNUP_URL = "https://script.google.com/macros/s/AKfycbypSBvRBDbuA8qu5pn6Q5-mKjA1QWJFbuZf62GFEaPNvnJ9fo2iKN2zykbc8P1gEOwVJA/exec";
+
+  document.getElementById('signup').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target, msg = form.querySelector('.form-msg');
+    const email = form.email.value.trim();
+    if (form.website.value) return;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; return; }
+    msg.textContent = 'Submitting…';
+    try {
+      await fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email }) });
+      form.reset();
+      msg.textContent = 'Thank you!';
+    } catch (err) {
+      msg.textContent = 'Something went wrong. Please email hello@together-institute.org instead.';
+    }
+  });
+
+  // Testimonial carousel
+  (function () {
+    const track = document.querySelector('.track');
+    const cards = track.children;
+    const prev = document.querySelector('.carousel-btn.prev');
+    const next = document.querySelector('.carousel-btn.next');
+    let i = 0;
+    const perView = () => window.innerWidth <= 767 ? 1 : 3;
+    function update() {
+      const max = Math.max(0, cards.length - perView());
+      i = Math.min(Math.max(i, 0), max);
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      track.style.transform = `translateX(${-i * step}px)`;
+      prev.disabled = i === 0;
+      next.disabled = i === max;
+    }
+    prev.onclick = () => { i--; update(); };
+    next.onclick = () => { i++; update(); };
+    window.addEventListener('resize', update);
+    update();
+  })();
+</script>
+</body>
+</html>
